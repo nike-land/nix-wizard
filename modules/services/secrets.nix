@@ -63,6 +63,11 @@
       mode = "640";
       group = "traefik";
     };
+    wifi_pass = {
+      sopsFile = ./secrets/wifi.yaml;
+      path = "/var/lib/iwd/Mangrove.psk";
+      mode = "600";
+    };
   };
 
   users.users."willow".openssh.authorizedKeys = {
