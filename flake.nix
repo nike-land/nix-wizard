@@ -15,26 +15,10 @@
       url = "github:thiagokokada/nix-alien";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ironbar = {
-      url = "github:JakeStanger/ironbar";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    anyrun = {
-      url = "github:anyrun-org/anyrun";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    ags.url = "github:Aylur/ags";
-
-    # Authentik NixOS module
-    authentik-nix = {
-      url = "github:nix-community/authentik-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # For future deployment capabilities
     deploy-rs = {
       url = "github:serokell/deploy-rs";
@@ -54,6 +38,11 @@
       url = "github:reckenrode/nix-foundryvtt";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    caelestia = {
+      url = "github:caelestia-dots/shell";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = {
     self,
@@ -64,13 +53,10 @@
     home-manager,
     sops-nix,
     nix-alien,
-    ags,
-    anyrun,
-    ironbar,
     hyprland-contrib,
     hyprland,
-    authentik-nix,
     deploy-rs,
+    caelestia,
     ...
   } @ inputs: let
     system = "x86_64-linux";
@@ -99,7 +85,7 @@
           host = systemTypes.desktop;
         };
         homeSpecialArgs = {
-          inherit self hyprland anyrun ags ironbar;
+          inherit self hyprland;
           host = systemTypes.desktop;
         };
         isDesktop = true; # Mark as a desktop system

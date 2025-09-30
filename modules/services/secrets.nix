@@ -57,12 +57,14 @@
       sopsFile = ./secrets/ddns.yaml;
       path = "/var/lib/vms/ddns/zone_id";
     };
-    basicPass = {
+    /*
+      basicPass = {
       sopsFile = ./secrets/basicAuth.yaml;
       path = "/var/lib/vms/pass";
       mode = "640";
       group = "traefik";
     };
+    */
     wifi_pass = {
       sopsFile = ./secrets/wifi.yaml;
       path = "/var/lib/iwd/Mangrove.psk";

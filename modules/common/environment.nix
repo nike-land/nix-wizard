@@ -50,6 +50,8 @@ in {
       nil
       alejandra
       nixd
+      jdt-language-server
+      jdk21
 
       # Security
       age
@@ -64,6 +66,10 @@ in {
   # Default shell and programs
   programs = {
     zsh.enable = true;
+    git = {
+      enable = true;
+      lfs.enable = true;
+    };
   };
 
   # Set hostname in the host configuration

@@ -20,7 +20,6 @@
     seatd # Seat management
     swaylock # Screen locker
     swayidle # Idle management
-    waybar # Status bar
 
     # Notifications
     libnotify # Desktop notifications library

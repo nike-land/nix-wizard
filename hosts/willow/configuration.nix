@@ -24,7 +24,7 @@
   # Willow-specific services
   imports = [
     # Import VMs configuration
-    ../../vms/main.nix
+    #../../vms/main.nix
   ];
 
   services = {
@@ -51,7 +51,6 @@
       };
     };
     waydroid.enable = false;
-    lxd.enable = false;
   };
 
   # Machine-specific boot settings

@@ -1,6 +1,5 @@
 {
   pkgs,
-  lib,
   hyprland,
   ...
 }: {
@@ -19,8 +18,6 @@
 
       # Autostart applications
       exec-once = [
-        "ironbar" # Additional bar
-        "hyprpaper" # Wallpaper
         "mako" # Notifications
       ];
 
@@ -29,11 +26,6 @@
         kb_layout = "us";
         follow_mouse = 1;
         sensitivity = 0; # -1.0 to 1.0, 0 means no modification
-        touchpad = {
-          natural_scroll = true;
-          disable_while_typing = true;
-          tap-to-click = true;
-        };
       };
 
       # General configuration
@@ -54,10 +46,6 @@
       # Decoration settings
       decoration = {
         rounding = 0;
-
-        # Window transparency (0.0 - 1.0)
-        #active_opacity = 0.97;
-        #inactive_opacity = 0.90;
       };
 
       # Animation settings
@@ -85,19 +73,24 @@
         new_on_top = true;
       };
 
-      # Gestures
-      gestures = {
-        workspace_swipe = true;
-        workspace_swipe_fingers = 3;
-        workspace_swipe_cancel_ratio = 0.5;
-        workspace_swipe_min_speed_to_force = 30;
-      };
-
       # Monitor setup - 1440p on left, 1080p on right
       monitor = [
         "DP-1,2560x1440@120,0x0,1" # 1440p monitor on the left
         "DP-2,1920x1080@60,2560x0,1" # 1080p monitor on the right
         ",preferred,auto,1" # Fallback for any other monitors
+      ];
+      # workspace
+      workspace = [
+        "1, monitor:DP-1, default:true"
+        "2, monitor:DP-1"
+        "3, monitor:DP-1"
+        "4, monitor:DP-1"
+        "5, monitor:DP-1"
+        "6, monitor:HDMI-A-1, default:true"
+        "7, monitor:HDMI-A-1"
+        "8, monitor:HDMI-A-1"
+        "9, monitor:HDMI-A-1"
+        "10, monitor:HDMI-A-1"
       ];
     };
 
@@ -113,6 +106,24 @@
 
       # Disable direct scanout to fix some glitches
       env = WLR_DRM_NO_ATOMIC,1
+      #
+      # Taken from https://github.com/DACHXY/nix-conf/blob/dc8f796e1894bbab7197a46e8c611f5027c71766/home/user/caelestia-shell.nix#L106
+      #
+      exec = hyprctl dispatch submap global
+      submap = global
+
+      # ## Shell keybinds
+      # Launcher
+      bind = $mod, N, global, caelestia:launcher
+      bindin = $mod, catchall, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse:272, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse:273, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse:274, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse:275, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse:276, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse:277, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse_up, global, caelestia:launcherInterrupt
+      bindin = $mod, mouse_down, global, caelestia:launcherInterrupt
     '';
   };
 }

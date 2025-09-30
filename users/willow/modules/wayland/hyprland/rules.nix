@@ -6,8 +6,6 @@
   wayland.windowManager.hyprland.settings = {
     # Layer rules
     layerrule = [
-      "blur, waybar"
-      "blur, ironbar"
       "blur, launcher"
       "blur, notifications"
     ];

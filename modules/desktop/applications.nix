@@ -26,12 +26,14 @@
     firefox
     xfce.thunar
     obsidian
+    audacity
 
     # Media
     mpv
     mpvpaper # Wallpaper engine using mpv
     gimp
     krita # Digital painting
+    whisper-cpp-vulkan
     # darktable # build broken
 
     # Development
