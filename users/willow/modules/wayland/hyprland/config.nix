@@ -15,7 +15,8 @@
     settings = {
       # Modifier key (Super/Windows key)
       "$mod" = "SUPER";
-
+      #"exec" = "hyprctl dispatch submap global;";
+      #"submap" = "global;";
       # Autostart applications
       exec-once = [
         "mako" # Notifications
@@ -109,13 +110,11 @@
       #
       # Taken from https://github.com/DACHXY/nix-conf/blob/dc8f796e1894bbab7197a46e8c611f5027c71766/home/user/caelestia-shell.nix#L106
       #
-      exec = hyprctl dispatch submap global
-      submap = global
+
 
       # ## Shell keybinds
       # Launcher
       bind = $mod, N, global, caelestia:launcher
-      bindin = $mod, catchall, global, caelestia:launcherInterrupt
       bindin = $mod, mouse:272, global, caelestia:launcherInterrupt
       bindin = $mod, mouse:273, global, caelestia:launcherInterrupt
       bindin = $mod, mouse:274, global, caelestia:launcherInterrupt

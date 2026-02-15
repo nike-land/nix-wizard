@@ -34,6 +34,7 @@
     fallbackDns = [
       "1.1.1.1"
       "1.0.0.1"
+      "172.20.10.1"
     ];
     dnsovertls = "true";
   };

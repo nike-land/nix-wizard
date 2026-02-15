@@ -52,6 +52,10 @@ in {
       nixd
       jdt-language-server
       jdk21
+      clang
+      clang-analyzer
+      clang-tools
+      nodePackages.vscode-json-languageserver
 
       # Security
       age
