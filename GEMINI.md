@@ -18,24 +18,42 @@ This document provides essential guidelines for AI and human developers working 
 This repository uses a flake-based NixOS configuration. The structure is organized as follows:
 
 - **`flake.nix`**: The entry point for the entire configuration. It defines the systems, inputs, and outputs of the flake.
-- **`hosts/`**: Contains the main configuration for each individual host (e.g., `ivy`, `willow`). Each host directory includes a `configuration.nix` and other host-specific files.
-- **`modules/`**: Contains reusable NixOS modules that are imported by the hosts. This is where common configurations for services, applications, and system settings are defined.
-- **`users/`**: Manages user-specific configurations, which can be imported into the relevant host configurations.
-- **`lib/`**: Contains helper functions and libraries, such as `mkHost.nix`, to simplify and standardize host configurations.
-- **`tools/`**: Contains scripts and tools for managing this repository, such as the deployment CLI.
+- **`hosts/`**: Contains the main configuration for each individual host (e.g., `ivy`, `willow`, `iso`). Each host directory includes a `configuration.nix`, `hardware.nix`, and `default.nix`.
+- **`modules/`**: Contains reusable NixOS modules.
+    - `common/`: Core system configurations (networking, nix settings, fonts, etc.).
+    - `desktop/`: Desktop-specific configurations (Wayland, security, applications).
+    - `services/`: System services (SSH, Pipewire, Secrets).
+- **`users/`**: Manages user-specific configurations.
+    - `system/`: System-level user settings.
+    - `willow/`: Home Manager and user-specific modules for Willow, organized by category (ai, editor, terminal, wayland, etc.).
+- **`lib/`**: Contains helper functions, such as `mkHost.nix`, to simplify host definitions.
+- **`AGENTS.md`**: Contains detailed repository guidelines, coding styles, and project-specific instructions.
 
 ## Development Workflow
 
 1.  **Identify the Target**: Determine which host, module, or user configuration needs to be modified.
-2.  **Modify the Code**: Make changes to the appropriate `.nix` files within the `hosts/`, `modules/`, or `users/` directories.
-3.  **Apply the Configuration**: To apply changes to a system, use the `nixos-rebuild` command with the appropriate flake output. For example, to apply the configuration for the `willow` host:
-
+2.  **Modify the Code**: Make changes to the appropriate `.nix` files.
+3.  **Validate**: Run `nix flake check` to ensure the configuration is valid.
+4.  **Apply the Configuration**: To apply changes to the local system:
     ```bash
-    nixos-rebuild switch --flake .#willow
+    sudo nixos-rebuild switch --flake .#willow
+    ```
+    To build without switching:
+    ```bash
+    nix build .#nixosConfigurations.<host>.config.system.build.toplevel
+    ```
+5.  **Build ISO**: Use the provided script to build a minimal installation ISO:
+    ```bash
+    ./build-iso.sh
     ```
 
-4.  **Secrets Management**: Secrets are managed using `sops-nix`. To edit secrets, use the `sops` command on the relevant files in the `secrets/` directories.
+## Secrets Management
 
+Secrets are managed using `sops-nix`. 
+- **Configuration**: `.sops.yaml` defines the keys and rules.
+- **Storage**: Secret files are typically located in `modules/services/secrets/*.yaml`.
+- **Editing**: Use the `sops` command to edit secrets safely:
     ```bash
-    sops hosts/ivy/services/secrets/some-secret.yaml
+    sops modules/services/secrets/wifi.yaml
     ```
+- **Security**: Never commit plaintext secrets.
