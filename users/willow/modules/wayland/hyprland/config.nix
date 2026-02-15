@@ -1,15 +1,11 @@
 {
   pkgs,
-  hyprland,
   ...
 }: {
   wayland.windowManager.hyprland = {
     enable = true;
-    # Use Hyprland from flake if available, otherwise use from nixpkgs
-    package =
-      if hyprland != null && hyprland ? packages
-      then hyprland.packages.${pkgs.system}.hyprland
-      else pkgs.hyprland;
+    # Use Hyprland from nixpkgs (unstable)
+    package = pkgs.hyprland;
 
     # Hyprland settings
     settings = {

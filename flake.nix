@@ -1,14 +1,5 @@
 {
   inputs = {
-    hyprland-contrib = {
-      url = "github:hyprwm/contrib";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    # USED TO GET WAYBAR PKG
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     nixpkgs.url = "nixpkgs/nixos-unstable";
     sops-nix.url = "github:Mic92/sops-nix";
     nix-alien = {
@@ -53,8 +44,6 @@
     home-manager,
     sops-nix,
     nix-alien,
-    hyprland-contrib,
-    hyprland,
     deploy-rs,
     caelestia,
     ...
@@ -85,7 +74,7 @@
           host = systemTypes.desktop;
         };
         homeSpecialArgs = {
-          inherit self hyprland;
+          inherit self;
           host = systemTypes.desktop;
         };
         isDesktop = true; # Mark as a desktop system
