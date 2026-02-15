@@ -40,16 +40,6 @@
   security = {
     # Enable polkit for privilege escalation dialogs
     polkit.enable = true;
-
-    # Authentication agent
-    polkit.extraConfig = ''
-      polkit.addRule(function(action, subject) {
-        if (subject.isInGroup("wheel")) {
-          return polkit.Result.YES;
-        }
-      });
-    '';
-
     # Allow swaylock to authenticate
     pam.services.swaylock = {};
     pam.services.hyprlock = {};
@@ -82,24 +72,6 @@
       configPackages = with pkgs; [
         xdg-desktop-portal-hyprland
       ];
-    };
-  };
-
-  # Ensure certain services are available
-  systemd.user.services = {
-    # Set up Polkit authentication agent
-    polkit-gnome-authentication-agent-1 = {
-      description = "polkit-gnome-authentication-agent-1";
-      wantedBy = ["graphical-session.target"];
-      wants = ["graphical-session.target"];
-      after = ["graphical-session.target"];
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 10;
-      };
     };
   };
 }

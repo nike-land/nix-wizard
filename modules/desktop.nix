@@ -14,7 +14,6 @@
 
     # Core desktop services
     ./services/pipewire.nix
-    ./services/printing.nix
   ];
   # Additional desktop-specific settings
 

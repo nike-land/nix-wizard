@@ -21,12 +21,6 @@
     mpvpaper
   ];
 
-  # Willow-specific services
-  imports = [
-    # Import VMs configuration
-    #../../vms/main.nix
-  ];
-
   services = {
     # Add any machine-specific service configurations here
 
@@ -40,17 +34,6 @@
       enable = true;
       powerOnBoot = true;
     };
-  };
-
-  # Virtualization
-  virtualisation = {
-    docker = {
-      enable = true;
-      daemon.settings = {
-        data-root = "/home/dockerFolder/";
-      };
-    };
-    waydroid.enable = false;
   };
 
   # Machine-specific boot settings

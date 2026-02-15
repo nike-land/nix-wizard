@@ -11,8 +11,6 @@
       "steam-original"
       "steam-run"
       "steam-unwrapped"
-      "obsidian"
-      "code-cusor"
     ];
   # Common desktop applications for all systems
 
@@ -24,8 +22,7 @@
     # Productivity
     pdfarranger
     firefox
-    xfce.thunar
-    obsidian
+    thunar
     audacity
 
     # Media
@@ -44,8 +41,7 @@
     rustc
     libgcc
     popsicle
-    code-cursor
-    config.boot.kernelPackages.perf
+    perf
     valgrind
     deno
     gemini-cli
@@ -62,12 +58,9 @@
     # System
     pavucontrol # Audio control
     appimage-run # Run AppImages
-    eww # Widget toolkit
     iwd
     iwgtk
     lutris
-    # support both 32-bit and 64-bit applications
-    wineWowPackages.full
     piper
     radeontop
 
@@ -119,10 +112,6 @@
         ];
       extraPkgs = pkgs:
         with pkgs; [
-          xorg.libXcursor
-          xorg.libXi
-          xorg.libXinerama
-          xorg.libXScrnSaver
           libpng
           libpulseaudio
           libvorbis

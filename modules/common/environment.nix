@@ -1,7 +1,4 @@
-{pkgs, ...}: let
-  # Local deployment CLI tool
-  deploy-cli = pkgs.callPackage ../../tools {};
-in {
+{pkgs, ...}: {
   # Basic environment configuration
   environment = {
     # Session variables
@@ -61,9 +58,6 @@ in {
       age
       ssh-to-age
       sops
-
-      # Deployment tools
-      deploy-cli
     ];
   };
 

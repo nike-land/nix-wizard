@@ -9,7 +9,6 @@
     # Import modular configuration
     ../../modules/base.nix
     ../../modules/desktop.nix
-    ../../modules/virtualization/docker.nix
 
     ../../users
   ];

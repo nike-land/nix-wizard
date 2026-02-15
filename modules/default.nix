@@ -19,7 +19,6 @@
 
     # Service modules
     ./services/pipewire.nix
-    ./services/printing.nix
     ./services/ssh.nix
     ./services/secrets.nix
 
@@ -27,9 +26,6 @@
     ./desktop/wayland.nix
     ./desktop/applications.nix
     ./desktop/security.nix
-
-    # Virtualization modules
-    ./virtualization/docker.nix
   ];
 
   # Module options
