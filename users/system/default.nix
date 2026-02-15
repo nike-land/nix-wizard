@@ -1,10 +1,5 @@
 # System users configuration
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
+{...}: {
   # System users
   users.users = {
     # Docker folder user

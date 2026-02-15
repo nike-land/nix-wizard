@@ -1,6 +1,4 @@
-{pkgs, ...}: let
-  json = pkgs.formats.json {};
-in {
+{pkgs, ...}: {
   # Main PipeWire configuration
   services.pipewire = {
     enable = true;

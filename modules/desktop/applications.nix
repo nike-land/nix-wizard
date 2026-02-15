@@ -2,7 +2,6 @@
   inputs,
   pkgs,
   lib,
-  config,
   ...
 }: {
   nixpkgs.config.allowUnfreePredicate = pkg:
