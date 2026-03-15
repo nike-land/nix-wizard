@@ -53,6 +53,12 @@
     options = ["bind"];
   };
 
+  fileSystems."/var/lib/foundryvtt" = {
+    device = "/nix/persist/var/lib/foundryvtt";
+    fsType = "none";
+    options = ["bind"];
+  };
+
   swapDevices = [
     {device = "/dev/disk/by-uuid/08786428-9d76-4fe2-a2e3-0ae307d2151b";}
   ];

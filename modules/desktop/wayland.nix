@@ -23,7 +23,6 @@
 
     # Notifications
     libnotify # Desktop notifications library
-    mako # Notification daemon
 
     # File management
     xdg-utils # For opening files with correct app

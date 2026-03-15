@@ -84,12 +84,12 @@
   # Required programs
   programs.gamescope = {enable = true;};
   services.foundryvtt = {
-    enable = false;
+    enable = true;
     hostName = "willow";
     minifyStaticFiles = true;
     proxyPort = 443;
     package = inputs.foundry.packages.${pkgs.system}.foundryvtt_13.overrideAttrs {
-      #version = "13.0.0+347";
+      version = "13.0.0+351";
     };
     proxySSL = false;
     upnp = false;

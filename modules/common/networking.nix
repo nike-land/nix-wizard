@@ -16,6 +16,7 @@
     # Example firewall configuration - adjust per host as needed
     firewall = {
       enable = true;
+      allowedTCPPorts = [80 443 30000];
     };
   };
   networking.nameservers = [

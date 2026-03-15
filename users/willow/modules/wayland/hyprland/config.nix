@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}: {
+{pkgs, ...}: {
   wayland.windowManager.hyprland = {
     enable = true;
     # Use Hyprland from nixpkgs (unstable)
@@ -11,12 +8,6 @@
     settings = {
       # Modifier key (Super/Windows key)
       "$mod" = "SUPER";
-      #"exec" = "hyprctl dispatch submap global;";
-      #"submap" = "global;";
-      # Autostart applications
-      exec-once = [
-        "mako" # Notifications
-      ];
 
       # Input configuration
       input = {
