@@ -10,6 +10,7 @@
       "steam-original"
       "steam-run"
       "steam-unwrapped"
+      "FoundryVTT-Linux"
     ];
   # Common desktop applications for all systems
 
@@ -44,7 +45,13 @@
     valgrind
     deno
     gemini-cli
-    python3
+    (python314.withPackages
+      (ps:
+        with ps; [
+          google-api-python-client
+          google-auth-httplib2
+          google-auth-oauthlib
+        ]))
 
     # 3D/CAD
     freecad-wayland
@@ -59,7 +66,6 @@
     appimage-run # Run AppImages
     iwd
     iwgtk
-    lutris
     piper
     radeontop
 
@@ -84,12 +90,13 @@
   # Required programs
   programs.gamescope = {enable = true;};
   services.foundryvtt = {
-    enable = true;
+    enable = true; #tmp broken, disabled
     hostName = "willow";
     minifyStaticFiles = true;
     proxyPort = 443;
-    package = inputs.foundry.packages.${pkgs.system}.foundryvtt_13.overrideAttrs {
-      version = "13.0.0+351";
+    package = inputs.foundry.packages.${pkgs.system}.foundryvtt_14.overrideAttrs {
+      nixpkgs.config.allowUnfree = true;
+      version = "14.0.0+359";
     };
     proxySSL = false;
     upnp = false;

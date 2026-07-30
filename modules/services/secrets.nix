@@ -30,6 +30,26 @@
       mode = "0440";
       group = config.users.groups.keys.name;
     };
+    # cert for syncthing
+    syncthing-cert = {
+      # path to the cert
+      sopsFile = ./secrets/syncthing-cert.yaml;
+      owner = "willow";
+      mode = "600";
+      group = config.users.groups.keys.name;
+    };
+    syncthing-key = {
+      sopsFile = ./secrets/syncthing-key.yaml;
+      owner = "willow";
+      mode = "600";
+      group = config.users.groups.keys.name;
+    };
+    syncthing-pass = {
+      sopsFile = ./secrets/syncthing-pass.yaml;
+      owner = "willow";
+      mode = "600";
+      group = config.users.groups.keys.name;
+    };
 
     # User password for wyatt
     wyattPassword = {

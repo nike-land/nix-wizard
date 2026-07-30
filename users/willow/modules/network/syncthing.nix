@@ -6,14 +6,11 @@
 }: let
   hostName = osConfig.networking.hostName;
   user = config.home.username;
-  home = config.home.homeDirectory;
-  enableSyncthing =
-    (builtins.pathExists ../../nixos/secrets/syncthing-cert.age)
-    && (builtins.pathExists ../../nixos/secrets/syncthing-key.age);
+  home = "/home/willow";
 in {
   services.syncthing = {
     # ensure we have the required key and cert
-    enable = lib.mkIf enableSyncthing true;
+    enable = true;
 
     # https://wiki.nixos.org/wiki/Syncthing#Declarative_node_IDs
     cert = "/run/secrets/syncthing-cert";
@@ -38,7 +35,7 @@ in {
                     encryptionPasswordFile = "/run/secrets/syncthing-pass";
                   }
                 ];
-                type = "sendreceive";
+                type = "sendonly";
               };
             }
         )

@@ -52,7 +52,7 @@
       clang
       clang-analyzer
       clang-tools
-      nodePackages.vscode-json-languageserver
+      vscode-json-languageserver
 
       # Security
       age
