@@ -11,6 +11,8 @@
       "steam-run"
       "steam-unwrapped"
       "FoundryVTT-Linux"
+      "foundryvtt"
+      "FoundryVTT-Linux-14.359.zip"
     ];
   # Common desktop applications for all systems
 
@@ -94,10 +96,10 @@
     hostName = "willow";
     minifyStaticFiles = true;
     proxyPort = 443;
-    package = inputs.foundry.packages.${pkgs.system}.foundryvtt_14.overrideAttrs {
-      nixpkgs.config.allowUnfree = true;
+    package = (pkgs.callPackage "${inputs.foundry}/pkgs/foundryvtt" {}).overrideAttrs (old: {
+      majorVersion = 14;
       version = "14.0.0+359";
-    };
+    });
     proxySSL = false;
     upnp = false;
   };
