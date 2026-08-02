@@ -12,6 +12,8 @@
     # Import the desktop module that handles conditional imports
     ../modules/desktop.nix
     ../modules/ai/codex.nix
+    ../modules/ai/opencode.nix
+    # ../modules/ai/claude-code.nix
   ];
 
   # Add desktop-specific home configuration

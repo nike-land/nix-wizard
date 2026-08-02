@@ -13,6 +13,7 @@
       "FoundryVTT-Linux"
       "foundryvtt"
       "FoundryVTT-Linux-14.359.zip"
+      "claude-code"
     ];
   # Common desktop applications for all systems
 
@@ -54,6 +55,13 @@
           google-auth-httplib2
           google-auth-oauthlib
         ]))
+    uv
+    cargo-insta
+    cargo-nextest
+    gnumake
+    zip
+    claude-code
+    ruby
 
     # 3D/CAD
     freecad-wayland
@@ -70,6 +78,8 @@
     iwgtk
     piper
     radeontop
+    unzip
+    jemalloc
 
     # Screen recording/streaming
     (wrapOBS {
@@ -132,7 +142,9 @@
   services.ratbagd.enable = true;
   # GNOME keyring for credentials
   services.gnome.gnome-keyring.enable = true;
-
+  virtualisation.docker = {
+    enable = true;
+  };
   # Enable Xwayland for X11 app compatibility
   programs.xwayland.enable = true;
 

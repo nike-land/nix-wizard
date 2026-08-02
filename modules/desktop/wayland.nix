@@ -18,18 +18,12 @@
 
     # Desktop environment utilities
     seatd # Seat management
-    swaylock # Screen locker
-    swayidle # Idle management
 
     # Notifications
     libnotify # Desktop notifications library
 
     # File management
     xdg-utils # For opening files with correct app
-
-    # Application launcher
-    wofi # Application launcher
-    fuzzel # Alternative launcher
 
     # Media
     mpv # Media player
