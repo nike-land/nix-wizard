@@ -3,6 +3,12 @@
     enable = true;
     # Use Hyprland from nixpkgs (unstable)
     package = pkgs.hyprland;
+    configType = "lua";
+    extraLuaFiles = {
+      "all" = {
+        content = ./config.lua;
+        autoLoad = true;
+      };
+    };
   };
-  xdg.configFile."hypr/hyprland.lua".source =./config.lua;
 }
