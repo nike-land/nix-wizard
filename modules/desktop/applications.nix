@@ -80,6 +80,7 @@
     radeontop
     unzip
     jemalloc
+    gparted
 
     # Screen recording/streaming
     (wrapOBS {

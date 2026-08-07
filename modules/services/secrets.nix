@@ -90,6 +90,11 @@
       path = "/var/lib/iwd/Mangrove.psk";
       mode = "600";
     };
+    luksKey = {
+      sopsFile = ./secrets/LUKS.yaml;
+      path = "/var/lib/mykey.key";
+      mode = "600";
+    };
   };
 
   users.users."willow".openssh.authorizedKeys = {
