@@ -33,13 +33,13 @@
     fsType = "btrfs";
   };
 
-  fileSystems."/home" = {
+  fileSystems."/test" = {
     device = "/dev/disk/by-uuid/076e8586-67ef-4c23-bddf-7a730d1f3a32";
     fsType = "btrfs";
   };
 
   ## Encrypted with LUKS
-  fileSystems."/test" = {
+  fileSystems."/home" = {
     device = "/dev/disk/by-uuid/552cb64a-bb7c-4ad5-b11d-69afe82c3515";
     fsType = "btrfs";
   };
