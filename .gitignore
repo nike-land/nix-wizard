@@ -2,5 +2,5 @@
 result-iso
 result
 *.qcow2
-
+.gitignore
 tmp
