@@ -34,6 +34,26 @@
       url = "github:caelestia-dots/shell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    uv2nix = {
+      url = "github:pyproject-nix/uv2nix";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    pyproject-nix = {
+      url = "github:pyproject-nix/pyproject.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    pyproject-build-systems = {
+      url = "github:pyproject-nix/build-system-pkgs";
+      inputs.pyproject-nix.follows = "pyproject-nix";
+      inputs.uv2nix.follows = "uv2nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    harbor-src = {
+      url = "github:harbor-framework/harbor/v0.20.0";
+      flake = false;
+    };
   };
   outputs = {
     self,
@@ -124,6 +144,12 @@
     packages.${system} = {
       # ISO image for deployments
       iso = self.nixosConfigurations.iso.config.system.build.isoImage;
+
+      # harbor-framework/harbor CLI (evaluation/optimization framework for agents & LLMs)
+      harbor-framework = import ./pkgs/harbor-framework.nix {
+        pkgs = nixpkgs.legacyPackages.${system};
+        inherit (inputs) uv2nix pyproject-nix pyproject-build-systems harbor-src;
+      };
     };
   };
 }
