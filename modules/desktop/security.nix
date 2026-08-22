@@ -1,9 +1,4 @@
-{
-  pkgs,
-  lib,
-  host,
-  ...
-}: {
+{pkgs, ...}: {
   # Security-focused tools and configurations for desktop systems
 
   environment.systemPackages = with pkgs; [
@@ -23,10 +18,11 @@
     openvpn
     wireguard-tools
     openconnect
-  ]
-  ++ lib.optional (!host.slim) polkit_gnome;
 
-  systemd.user.services.polkit-gnome-authentication-agent-1 = lib.mkIf (!host.slim) {
+    # polkit
+    polkit_gnome
+  ];
+  systemd.user.services.polkit-gnome-authentication-agent-1 = {
     description = "polkit-gnome-authentication-agent-1";
     wantedBy = [ "graphical-session.target" ];
     wants = [ "graphical-session.target" ];
@@ -39,9 +35,8 @@
       TimeoutStopSec = 10;
     };
   };
-
-  # Enable Wireshark (large Qt GUI build; skip on slim hosts)
-  programs.wireshark = lib.mkIf (!host.slim) {
+  # Enable Wireshark
+  programs.wireshark = {
     enable = true;
     package = pkgs.wireshark;
   };
@@ -53,7 +48,7 @@
   };
 
   # Add wireshark capabilities to users who need it
-  users.users = lib.mkIf (!host.slim) {
+  users.users = {
     willow = {
       extraGroups = ["wireshark"];
     };

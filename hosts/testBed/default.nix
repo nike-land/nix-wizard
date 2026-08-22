@@ -6,9 +6,8 @@
     # Import testBed-specific configuration
     ./configuration.nix
 
-    # Import modular configuration
+    # Import modular configuration (no desktop.nix - see flake.nix comment)
     ../../modules/base.nix
-    ../../modules/desktop.nix
 
     ../../users
   ];

@@ -73,18 +73,9 @@
 
     # System types
     systemTypes = {
-      desktop = {
-        isDesktop = true;
-        slim = false; # Trim slow-to-compile/unneeded extras (see testBed)
-      };
-      server = {
-        isDesktop = false;
-        slim = true;
-      };
-      minimal = {
-        isDesktop = false;
-        slim = true;
-      };
+      desktop = {isDesktop = true;};
+      server = {isDesktop = false;};
+      minimal = {isDesktop = false;};
     };
 
     # Host definitions
@@ -105,20 +96,18 @@
         isDesktop = true; # Mark as a desktop system
       };
 
-      # Test VM: no proprietary software, and skips caelestia since it's slow to compile
+      # Test VM: no proprietary software, and no desktop module (Hyprland,
+      # caelestia, the creative/dev/gaming app list, etc. are all irrelevant
+      # to validating that a config builds, and are the bulk of build time).
       testBed = mkHost {
         name = "testBed";
         username = "willow"; # Explicitly specify the username
 
         extraSpecialArgs = {
           inherit self;
-          host = systemTypes.desktop // {slim = true;};
+          host = systemTypes.server;
         };
-        homeSpecialArgs = {
-          inherit self;
-          host = systemTypes.desktop // {slim = true;};
-        };
-        isDesktop = true; # Mark as a desktop system
+        isDesktop = false;
       };
 
       # Server: ivy
