@@ -3,6 +3,7 @@
 {
   pkgs,
   lib,
+  host,
   ...
 }: {
   imports = [
@@ -11,9 +12,12 @@
 
     # Import the desktop module that handles conditional imports
     ../modules/desktop.nix
+    # ../modules/ai/claude-code.nix
+  ]
+  ++ lib.optionals (!host.slim) [
+    # AI CLI tools build from source and are slow to compile; skip on slim hosts
     ../modules/ai/codex.nix
     ../modules/ai/opencode.nix
-    # ../modules/ai/claude-code.nix
   ];
 
   # Add desktop-specific home configuration
