@@ -50,10 +50,6 @@
       inputs.uv2nix.follows = "uv2nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    harbor-src = {
-      url = "github:harbor-framework/harbor/v0.20.0";
-      flake = false;
-    };
   };
   outputs = {
     self,
@@ -144,12 +140,6 @@
     packages.${system} = {
       # ISO image for deployments
       iso = self.nixosConfigurations.iso.config.system.build.isoImage;
-
-      # harbor-framework/harbor CLI (evaluation/optimization framework for agents & LLMs)
-      harbor-framework = import ./pkgs/harbor-framework.nix {
-        pkgs = nixpkgs.legacyPackages.${system};
-        inherit (inputs) uv2nix pyproject-nix pyproject-build-systems harbor-src;
-      };
     };
   };
 }

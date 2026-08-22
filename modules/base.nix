@@ -9,7 +9,6 @@
     ./common/fonts.nix
     ./common/hardware.nix
     ./common/networking.nix
-    ./common/harbor.nix
 
     # Core services
     ./services/ssh.nix

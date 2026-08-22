@@ -2,6 +2,7 @@
 {
   config,
   pkgs,
+  lib,
   ...
 }: {
   # System identification
@@ -19,6 +20,8 @@
     prusa-slicer
     krita
     mpvpaper
+    distrobox
+    toolbox
   ];
 
   services = {
@@ -36,6 +39,26 @@
     };
   };
 
+  virtualisation.podman = {
+    enable = true;
+  };
+  security.lsm = lib.mkForce [ ];
+
+  virtualisation.docker.daemon.settings = {
+    data-root = "/home/willow/dockerDisk";
+  };
+
+  security.pki.certificateFiles = [ ../../pkgs/mitmproxy-ca-cert.pem ];
+  boot.kernelModules = [
+    "ip_tables" "ip6_tables" "iptable_nat" "iptable_filter"
+    "nf_nat" "nf_conntrack" "xt_conntrack" "xt_MASQUERADE"
+    "br_netfilter" "overlay" "veth"
+  ];
+
+  # Make host modules visible to containers
+  systemd.tmpfiles.rules = [
+    "L+ /lib/modules - - - - /run/current-system/kernel-modules/lib/modules"
+  ];
   # Machine-specific boot settings
   boot = {
     loader.systemd-boot.enable = true;
