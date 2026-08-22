@@ -5,6 +5,7 @@
 
     # Import Willow-specific configuration
     ./configuration.nix
+    ./apps.nix
 
     # Import modular configuration
     ../../modules/base.nix

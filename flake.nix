@@ -96,6 +96,22 @@
         isDesktop = true; # Mark as a desktop system
       };
 
+      # Test VM: no proprietary software
+      testBed = mkHost {
+        name = "testBed";
+        username = "willow"; # Explicitly specify the username
+
+        extraSpecialArgs = {
+          inherit self;
+          host = systemTypes.desktop;
+        };
+        homeSpecialArgs = {
+          inherit self;
+          host = systemTypes.desktop;
+        };
+        isDesktop = true; # Mark as a desktop system
+      };
+
       # Server: ivy
       ivy = mkHost {
         name = "ivy";

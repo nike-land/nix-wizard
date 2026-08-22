@@ -66,7 +66,6 @@
     lsof
     ncdu
     rsync
-    python3Full
   ];
 
   # Server-specific boot options
