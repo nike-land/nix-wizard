@@ -73,9 +73,18 @@
 
     # System types
     systemTypes = {
-      desktop = {isDesktop = true;};
-      server = {isDesktop = false;};
-      minimal = {isDesktop = false;};
+      desktop = {
+        isDesktop = true;
+        slim = false; # Trim slow-to-compile/unneeded extras (see testBed)
+      };
+      server = {
+        isDesktop = false;
+        slim = true;
+      };
+      minimal = {
+        isDesktop = false;
+        slim = true;
+      };
     };
 
     # Host definitions
@@ -96,18 +105,18 @@
         isDesktop = true; # Mark as a desktop system
       };
 
-      # Test VM: no proprietary software
+      # Test VM: no proprietary software, and skips caelestia since it's slow to compile
       testBed = mkHost {
         name = "testBed";
         username = "willow"; # Explicitly specify the username
 
         extraSpecialArgs = {
           inherit self;
-          host = systemTypes.desktop;
+          host = systemTypes.desktop // {slim = true;};
         };
         homeSpecialArgs = {
           inherit self;
-          host = systemTypes.desktop;
+          host = systemTypes.desktop // {slim = true;};
         };
         isDesktop = true; # Mark as a desktop system
       };

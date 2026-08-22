@@ -1,4 +1,9 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  lib,
+  host,
+  ...
+}: {
   # Common desktop applications for all systems
 
   environment.systemPackages = with pkgs; [
@@ -80,9 +85,9 @@
   hardware.bluetooth.powerOnBoot = true;
   services.blueman.enable = true;
 
-  # Enable flatpak for additional app support
-  services.flatpak.enable = true;
-  programs.thunderbird.enable = true;
+  # Enable flatpak for additional app support (skip on slim/test hosts)
+  services.flatpak.enable = lib.mkIf (!host.slim) true;
+  programs.thunderbird.enable = lib.mkIf (!host.slim) true;
   # Required programs
   programs.gamescope = {enable = true;};
   services.ratbagd.enable = true;

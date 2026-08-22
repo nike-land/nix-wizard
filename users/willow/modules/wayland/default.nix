@@ -1,7 +1,10 @@
-{...}: {
-  # Import all modules unconditionally to avoid evaluation issues
+{
+  host,
+  lib,
+  ...
+}: {
   imports = [
     ./hyprland
-    ./caelestia.nix
-  ];
+  ]
+  ++ lib.optional (!host.slim) ./caelestia.nix;
 }
