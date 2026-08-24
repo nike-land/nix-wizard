@@ -24,8 +24,6 @@
   services = {
     # Hardware support
     acpid.enable = true;
-    thermald.enable = true;
-
     # Bluetooth
     blueman.enable = true;
   };

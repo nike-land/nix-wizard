@@ -3,6 +3,7 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }: {
   imports = [
@@ -37,7 +38,10 @@
   # GUI applications
   programs = {
     # Include desktop-specific programs
-    firefox.enable = lib.mkDefault true;
+    firefox = {
+      enable = lib.mkDefault true;
+      configPath = "${config.xdg.configHome}/mozilla/firefox";
+    };
   };
 
   # Desktop services
