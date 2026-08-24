@@ -31,7 +31,6 @@
     perf
     valgrind
     deno
-    gemini-cli
     (python314.withPackages
       (ps:
         with ps; [

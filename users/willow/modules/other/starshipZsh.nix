@@ -10,6 +10,7 @@
   programs.zsh = {
     enable = true;
     autosuggestion.enable = true;
+    dotDir = "${config.xdg.configHome}/zsh";
     shellAliases = {
       ugaVPN = "sudo openconnect --protocol=anyconnect remote.uga.edu";
     };

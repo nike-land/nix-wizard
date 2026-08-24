@@ -7,14 +7,17 @@
 }: {
   programs.ssh = {
     enable = true;
-    matchBlocks = {
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        # Add private key to ssh-agent
+        AddKeysToAgent = "yes";
+      };
       "redoak" = {
-        hostname = "172.28.0.156";
-        user = "willow";
+        HostName = "172.28.0.156";
+        User = "willow";
       };
     };
-    # Add private key to ssh-agent
-    addKeysToAgent = "yes";
   };
 
   # Enable the SSH agent service
